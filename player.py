@@ -4,9 +4,14 @@ from circleshape import CircleShape
 from constants import *
 
 class Player(CircleShape):
+    containers = ()
+
     def __init__(self, x, y, player_radius):
         super().__init__(x, y, player_radius)
         self.rotation = 0
+        self.shoot_timer = 0
+        for group in self.containers:
+            group.add(self)
 
     # in the player class
     def triangle(self):
@@ -22,6 +27,8 @@ class Player(CircleShape):
         self.rotation %= 360
 
     def update(self, dt):
+        if self.shoot_timer > 0:
+            self.shoot_timer -= dt
         keys = pygame.key.get_pressed()
 
         if keys[pygame.K_a]:
